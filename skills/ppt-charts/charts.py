@@ -167,15 +167,84 @@ def matrix2x2(out, x_label, y_label, cells, points=()):
     _save(fig, out)
 
 
-def funnel(out, stages):
-    """stages: [(라벨, 값)] 큰 값부터 3~5단. 막대 폭이 값에 비례한다(실제 값 필요). 라벨은 왼쪽, 값은 막대 오른쪽."""
-    fig, ax = _canvas(10, len(stages) * 1.05)
+def funnel(out, stages, rates=False):
+    """stages: [(라벨, 값)] 큰 값부터 3~5단. 막대 폭이 값에 비례한다(실제 값 필요). 라벨은 왼쪽, 값은 막대 오른쪽.
+    rates=True면 단 사이 오른쪽에 전환율(다음 값/이전 값)을 적는다. 어디서 많이 빠지는지가 메시지일 때 쓴다."""
+    fig, ax = _canvas(10.8 if rates else 10, len(stages) * 1.05)
     top = max(v for _, v in stages)
     for i, (name, v) in enumerate(stages):
         bw = 6.0 * v / top; y = (len(stages) - 1 - i) * 1.05
         _box(ax, 2.6 + (6.0 - bw) / 2, y, bw, .85, "", fc=SHADES[i % 5])
         ax.text(2.4, y + .42, name, ha="right", va="center", fontsize=18)
         ax.text(2.6 + (6.0 + bw) / 2 + .15, y + .42, f"{v:,}", ha="left", va="center", fontsize=18, fontweight="bold", color=BAND)
+        if rates and i:
+            ax.text(10.7, y + .95, f"↓ {v / stages[i - 1][1]:.0%}", ha="right", va="center", fontsize=15, color=GRAY)
+    _save(fig, out)
+
+
+def compare(out, before, after, middle="→"):
+    """before·after: (제목, [항목]) 2~4항목씩. 전·후, 기존·제안, A vs B 두 칸 비교. 앞쪽은 회색, 뒤쪽(결론)은 강조색.
+    middle: 가운데 기호("→" 개선, "VS" 대등 비교). 항목은 18pt 한 줄 길이로 짧게 쓴다."""
+    cw, gap, row = 4.6, 1.3, 0.62
+    n = max(len(before[1]), len(after[1]))
+    h = 0.8 + n * row + 0.35
+    fig, ax = _canvas(2 * cw + gap, h)
+    for x, (title, items), c, mark in ((0, before, GRAY, "–"), (cw + gap, after, BLUE, "+")):
+        ax.add_patch(plt.Rectangle((x, 0), cw, h, fc=_mix(c, PAPER, .9), ec=c, lw=1.5))
+        _box(ax, x, h - .8, cw, .8, title, fc=c, size=20, bold=True)
+        for j, item in enumerate(items):
+            y = h - .8 - .35 - (j + .5) * row
+            ax.add_patch(plt.Circle((x + .45, y), .17, fc=c, ec="none"))
+            ax.text(x + .45, y, mark, ha="center", va="center", fontsize=16, fontweight="bold", color=PAPER)
+            ax.text(x + .8, y, _fit(item, cw - 1.0, row, 18), ha="left", va="center", fontsize=18)
+    cx, cy = cw + gap / 2, h / 2
+    if middle == "VS":
+        ax.add_patch(plt.Circle((cx, cy), .45, fc=BAND, ec=PAPER, lw=4, zorder=3))
+        ax.text(cx, cy, "VS", ha="center", va="center", fontsize=18, fontweight="bold", color=PAPER, zorder=4)
+    else:
+        _arrow(ax, (cw + .25, cy), (cw + gap - .25, cy), color=BAND)
+    _save(fig, out)
+
+
+def hub(out, center, items):
+    """center: 가운데 개념(짧게). items: [(제목, 설명)] 4개 또는 6개. 한 개념을 이루는 요소·영향 요인을 둘러 배치한다.
+    순서가 있으면 steps·flow를, 겹침이 있으면 벤 다이어그램을 쓴다. 왼쪽 칸은 오른쪽 정렬, 오른쪽 칸은 왼쪽 정렬로 원을 향한다."""
+    n = len(items)
+    if n not in (4, 6):
+        raise ValueError("hub는 항목 4개 또는 6개")
+    rows, bw, bh, r = n // 2, 3.4, 1.15, 1.1
+    w, h = 2 * bw + 2 * r + 1.4, rows * bh + (rows - 1) * .35
+    cx, cy = w / 2, h / 2
+    fig, ax = _canvas(w, h)
+    for i, (title, desc) in enumerate(items):
+        left, k = i < rows, i % rows
+        x = 0 if left else w - bw
+        y = h - bh - k * (bh + .35)
+        edge = x + bw if left else x
+        ax.plot([edge, cx + (-1 if left else 1) * r * .8], [y + bh / 2, cy + (rows - 1 - 2 * k) * r * .25], color=GRAY, lw=1.5, zorder=1)
+        ax.add_patch(plt.Rectangle((x, y), bw, bh, fc=TINT, ec="none"))
+        ax.add_patch(plt.Rectangle((edge - (.08 if left else 0), y), .08, bh, fc=BLUE, ec="none"))
+        tx, ha = (x + bw - .25, "right") if left else (x + .25, "left")
+        ax.text(tx, y + bh - .3, _fit(title, bw - .5, .45, 18), ha=ha, va="center", fontsize=18, fontweight="bold", color=BAND)
+        ax.text(tx, y + .38, _fit(desc, bw - .5, .5, 15), ha=ha, va="center", fontsize=15)
+    ax.add_patch(plt.Circle((cx, cy), r, fc=BAND, ec=PAPER, lw=5, zorder=2))
+    ax.text(cx, cy, _fit(center, r * 1.5, r * 1.4, 20), ha="center", va="center", fontsize=20, fontweight="bold", color=PAPER, zorder=3)
+    _save(fig, out)
+
+
+def kpi(out, items, focus=None):
+    """items: [(값, 이름, 보충)] 2~4개 핵심 수치 칸. 값은 자료에서 확인한 숫자만(단위 포함, 예 "3.2%"). 보충은 비교 기준·기간.
+    focus: 메시지의 숫자 index(강조색 막대). 숫자 하나만 크게 보일 거면 {.number} 슬라이드가 낫다."""
+    n, cw, g, h = len(items), 3.0, 0.3, 2.2
+    fig, ax = _canvas(n * cw + (n - 1) * g, h)
+    for i, (value, name, note) in enumerate(items):
+        x = i * (cw + g); c = BLUE if i == focus else GRAY
+        ax.add_patch(plt.Rectangle((x, 0), cw, h, fc=TINT, ec="none"))
+        ax.add_patch(plt.Rectangle((x, 0), .1, h, fc=c, ec="none"))
+        ax.text(x + .35, h - .3, _fit(value, cw - .5, .8, 34), ha="left", va="top", fontsize=34, fontweight="bold",
+                color=BAND if i == focus else INK)
+        ax.text(x + .35, .8, _fit(name, cw - .5, .4, 18), ha="left", va="center", fontsize=18, fontweight="bold")
+        ax.text(x + .35, .35, _fit(note, cw - .5, .35, 14), ha="left", va="center", fontsize=14, color=GRAY)
     _save(fig, out)
 
 
@@ -263,7 +332,11 @@ def demo(d, preset="rvlab"):
     timeline(d / "timeline", [("1단계", "문제 정의"), ("2단계", "데이터 수집"), ("3단계", "학습"), ("4단계", "평가")])
     matrix2x2(d / "matrix", "구현 난이도", "기대 효과", ["우선 검토", "도전", "빠른 적용", "보류"],
               [("방법 A", .25, .75), ("방법 B", .7, .8), ("방법 C", .3, .25)])
-    funnel(d / "funnel", [("후보", 1000), ("1차 통과", 400), ("2차 통과", 120), ("최종", 30)])
+    funnel(d / "funnel", [("후보", 1000), ("1차 통과", 400), ("2차 통과", 120), ("최종", 30)], rates=True)
+    compare(d / "compare", ("기존", ["수작업 라벨링", "주 1회 갱신", "오류 추적 어려움"]),
+            ("제안", ["자동 라벨링", "매일 갱신", "오류 로그 저장"]))
+    hub(d / "hub", "합성 예시", [("데이터", "수집·정제"), ("모델", "구조·학습"), ("평가", "지표·시험"), ("배포", "추론·감시")])
+    kpi(d / "kpi", [("1,000", "후보", "합성 예시"), ("3.0%", "최종 전환율", "후보 대비"), ("2일", "평균 소요", "단계당")], focus=1)
     cards(d / "cards", [("방법 A", "빠르지만 정확도 낮음"), ("방법 B", "느리지만 안정적"), ("제안", "둘의 장점 결합")])
     steps(d / "steps", [("준비", "자료를\n모은다", "1일"), ("학습", "모델을\n학습한다", "3일"), ("평가", "시험 세트로\n잰다", "1일"), ("보고", "결과를\n정리한다", "반나절")],
           groups=[("합성 예시 · 1주", 0, 3)])

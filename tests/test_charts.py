@@ -45,7 +45,7 @@ class ChartTests(unittest.TestCase):
     def test_demo_writes_png_and_svg(self):
         self.charts.demo(self.out)
         names = {p.stem for p in self.out.glob("*.png")}
-        self.assertEqual(names, {"donut", "flow", "flow-loop", "timeline", "matrix", "funnel", "cards", "steps"})
+        self.assertEqual(names, {"donut", "flow", "flow-loop", "timeline", "matrix", "funnel", "cards", "steps", "compare", "hub", "kpi"})
         self.assertTrue(all((self.out / f"{n}.svg").exists() for n in names))
 
     def test_photo_cards_pad_photos_and_keep_author_line_breaks(self):

@@ -12,8 +12,9 @@ Claude Code·Codex·Gemini 등 모든 에이전트의 공통 지침이다. `CLAU
 | 본문 작성·빌드·검수·전달, 기존 발표 수정 (Stage 4) | [ppt-maker](skills/ppt-maker/SKILL.md) |
 | 초보자가 혼자 따라 하는 A-Z 튜토리얼 (위 두 스킬에 더함) | [ppt-tutorial](skills/ppt-tutorial/SKILL.md) |
 | 그림이 필요한지, 어떤 표현·도구로 만들지 | [시각 설계](skills/ppt-maker/references/visual-planning.md) |
-| 흐름도·도넛·타임라인·매트릭스·카드 | [ppt-charts](skills/ppt-charts/SKILL.md) |
+| 흐름도·도넛·타임라인·매트릭스·카드 (배치 참고: [갤러리](skills/ppt-charts/gallery/README.md)) | [ppt-charts](skills/ppt-charts/SKILL.md) |
 | 개념 설명용 GIF | [ppt-animation](skills/ppt-animation/SKILL.md) |
+| 학회·학술제 연구 포스터(A1 한 장), 행사 홍보 포스터(A3) | [ppt-poster](skills/ppt-poster/SKILL.md) |
 | 기구·센서·시스템 해부도 | [anatomy](skills/anatomy/SKILL.md), `uv run pptgen anatomy` |
 | 설치·도구 문제 | [setup](docs/setup.md), `uv run pptgen doctor` |
 | 템플릿 추가·수정 | [templates/README](templates/README.md) |

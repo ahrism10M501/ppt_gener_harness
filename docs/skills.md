@@ -7,8 +7,9 @@
 | [ppt-interview](../skills/ppt-interview/SKILL.md) | 기획(Stage 1~3) | `references/interview-guide.md` |
 | [ppt-maker](../skills/ppt-maker/SKILL.md) | 본문·빌드·검수·전달·수정(Stage 4) | `references/` 시각 설계·외부 시각 자료·윤문·발표 유형 |
 | [ppt-tutorial](../skills/ppt-tutorial/SKILL.md) | 따라 하는 A-Z 튜토리얼(`review.tutorial`이 있는 task만) | 없음 |
-| [ppt-charts](../skills/ppt-charts/SKILL.md) | 도식·꾸밈 차트 | `charts.py`, `diagrams.py`/`diagrams.mjs`, `examples/`, `references/local-diagrams.md` |
+| [ppt-charts](../skills/ppt-charts/SKILL.md) | 도식·꾸밈 차트 | `charts.py`, `diagrams.py`/`diagrams.mjs`, `examples/`, `references/local-diagrams.md`, `references/infographic-patterns.md`, `gallery/`(배치 참고 슬라이드, 원본 git 제외) |
 | [ppt-animation](../skills/ppt-animation/SKILL.md) | 교육용 GIF | `references/storyboard.md` |
+| [ppt-poster](../skills/ppt-poster/SKILL.md) | A1 연구 포스터·A3 홍보 포스터(편집 가능한 PPTX + PDF·PNG) | `poster.py`, `promo.py`, `assets/poster-template.pptx`·`promo-template.pptx`·`logo.svg` |
 
 템플릿에 따라 달라지는 스타일 규약은 스킬에 두지 않고 각 템플릿의 `templates/<id>/DESIGN.md`에 둔다. 스킬은 작업을 시작할 때 task의 `deck.preset`에 해당하는 DESIGN.md를 읽는다. 예전 `rvlab-*` 스킬 넷은 `ppt-interview`·`ppt-maker`·`ppt-charts`·`ppt-animation`으로 옮겼다. 기존 task 스크립트가 쓰던 경로를 위해 `skills/rvlab-charts/`의 `charts.py`·`diagrams.py`와 `docs/design/rvlab.mplstyle`은 새 위치를 가리키는 링크로만 남아 있다. 새 스크립트는 `skills/ppt-charts/`와 `templates/rvlab/plot.mplstyle`을 쓴다.
 

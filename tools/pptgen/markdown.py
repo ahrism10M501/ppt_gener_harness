@@ -217,7 +217,7 @@ def deck_info(metadata):
     budget = deck.get("budget")
     if budget is not None and budget not in BUDGET_TIERS:
         raise StateError(f"deck.budget must be one of {', '.join(BUDGET_TIERS)}")
-    for key in ("headlines", "appendix_divider", "cover_date"):
+    for key in ("headlines", "appendix_divider", "section_slides", "cover_date"):
         if not isinstance(deck.get(key, True), bool):
             raise StateError(f"deck.{key} must be true or false")
     result = dict(deck, subtitle=subtitle, affiliation=affiliation, preset=preset.strip())
@@ -315,7 +315,9 @@ def parse_task(task):
     contents = [{"layout": "toc", "id": "toc", "chapters": toc, "notes": []}] if len(chapters) >= 2 else []
     # deck.appendix_divider: false drops the '# Appendix' section slide; its slides still follow the closing.
     rest = body[appendix + (appendix < len(body) and deck.get("appendix_divider") is False):]
-    return ast["pandoc-api-version"], [cover, *contents, *body[:appendix], closing, *rest], tokens
+    # deck.section_slides: false keeps chapters in the contents but drops their divider slides.
+    main = [s for s in body[:appendix] if deck.get("section_slides") is not False or s["layout"] != "section"]
+    return ast["pandoc-api-version"], [cover, *contents, *main, closing, *rest], tokens
 
 
 def build_slots(slide, task, tokens):

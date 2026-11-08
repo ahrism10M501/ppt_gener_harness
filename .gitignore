@@ -56,3 +56,6 @@ _workspace/
 
 # Agent worktrees are local checkouts, never content.
 /.claude/worktrees/
+
+# PresentationGO downloads: use with credit is allowed, redistribution is not. Local reference only.
+/skills/ppt-charts/gallery/presentationgo/

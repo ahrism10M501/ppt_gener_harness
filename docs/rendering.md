@@ -49,7 +49,7 @@ $$\mathcal{L} = \frac{1}{N}\sum_i (y_i-\hat y_i)^2$$
 :::
 ```
 
-- `# 제목 | 부제`: 섹션 슬라이드와 목차의 `Chapter N`. 섹션이 2개 이상이면 표지 다음에 목차가 생긴다. `# Appendix`/`# 부록`은 목차에서 빠지고 `감사합니다.` 뒤에 놓인다. `deck.appendix_divider: false`면 부록 섹션 슬라이드 없이 부록 장만 뒤에 붙는다. `deck.cover_date: false`면 표지에 발표일시를 쓰지 않는다(파일 이름에는 날짜가 그대로 쓰인다). `deck.cover_image: figures/x.png`는 표지의 정해진 칸(`geometry_in.cover_image`, 템플릿에 있을 때만)에 그림 하나를 캡션 없이 넣는다.
+- `# 제목 | 부제`: 섹션 슬라이드와 목차의 `Chapter N`. 섹션이 2개 이상이면 표지 다음에 목차가 생긴다. `# Appendix`/`# 부록`은 목차에서 빠지고 `감사합니다.` 뒤에 놓인다. `deck.appendix_divider: false`면 부록 섹션 슬라이드 없이 부록 장만 뒤에 붙는다. `deck.section_slides: false`면 목차의 Chapter는 그대로 두고 본문의 섹션 슬라이드만 뺀다(짧은 발표용). `deck.cover_date: false`면 표지에 발표일시를 쓰지 않는다(파일 이름에는 날짜가 그대로 쓰인다). `deck.cover_image: figures/x.png`는 표지의 정해진 칸(`geometry_in.cover_image`, 템플릿에 있을 때만)에 그림 하나를 캡션 없이 넣는다.
 - `## 토픽`: 상단 바 제목이자 목차 항목. 한 줄 이름을 권장하며 한글 2·그 외 1로 세어 한도를 넘으면 lint가 경고한다. `##`를 생략하면 섹션 제목(없으면 발표 제목)이 상단 바에 들어간다.
 - `### 핵심 문장`: 슬라이드 한 장. 본문 첫 줄 `▪` 24pt이며 두 줄까지 들어간다. 길이는 lint가 경고하고 실제 줄 수는 build가 검사한다. 모든 본문은 `###` 아래에 쓴다. `deck.headlines: false`면 일반 본문 슬라이드에서 핵심 문장을 그리지 않고 본문이 그 자리부터 시작한다(`###`는 슬라이드 구분과 목차 대조에만 쓰인다). 한 장만 빼려면 `### 핵심 문장 {.no-headline}`을 쓴다.
 - `<!-- -->` 주석은 무시한다(LaTeX의 `%`).
